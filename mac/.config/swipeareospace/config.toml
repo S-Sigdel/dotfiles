@@ -12,7 +12,5 @@ skip-empty = true
 multiSwipe = true
 maxSteps = 5
 
-# 3-finger swipe up: workspace overview (Flip 3D's job on Hyprland)
-swipeUpOverview = true
-swipeUpFingers = "Three"
-show-empty-workspaces = false
+# no workspace overview on swipe up
+swipeUpOverview = false

@@ -39,7 +39,7 @@ The repo holds three Stow packages that each mirror `$HOME`:
     └── .config/
         ├── aerospace/      # aerospace.toml: Hyprland keybinds on ALT (Option)
         ├── ghostty/platform  # macOS font fallback, hidden titlebar, blur
-        └── swipeareospace/   # SwipeAeroSpace: 3-finger swipe = workspaces, swipe up = overview
+        └── swipeareospace/   # SwipeAeroSpace: 3-finger left/right = workspaces
 ```
 
 > The repo must be cloned to **`~/stow/config`**. A few scripts (e.g.
@@ -97,8 +97,8 @@ open ~/Applications/AeroSpace.app   # then allow it in Privacy & Security → Ac
 The current workspace number shows in the menu bar; JankyBorders draws the
 steel-blue focus border.
 
-**Trackpad:** SwipeAeroSpace takes 3-finger left/right (workspaces) and
-3-finger up (overview); macOS Spaces / Mission Control are moved to 4 fingers
+**Trackpad:** SwipeAeroSpace takes 3-finger left/right (workspaces);
+macOS Spaces / Mission Control are moved to 4 fingers
 (System Settings → Trackpad → More Gestures).
 
 ### Dependencies (Linux)
