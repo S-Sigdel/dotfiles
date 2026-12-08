@@ -11,3 +11,8 @@ macos-titlebar-style = hidden
 macos-option-as-alt = true
 # frosted glass behind the 0.9 opacity, like Hyprland blur
 background-blur = 20
+
+# The shared config keeps Ghostty alive with no windows (Hyprland's instant
+# terminal daemon). On macOS that leaves an empty app in the Dock, so quit
+# when the last window closes (typing `exit` in the last one quits Ghostty).
+quit-after-last-window-closed = true

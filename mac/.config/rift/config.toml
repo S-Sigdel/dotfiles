@@ -103,7 +103,8 @@ supershift = "Alt + Shift"
 
 [keys]
 # ---- apps ----
-"super + Enter" = { exec = ["sh", "-c", "open -n \"$HOME/Applications/Ghostty.app\""] }  # terminal
+# terminal: new window in the running Ghostty (one app in the Dock), or launch it
+"super + Enter" = { exec = ["sh", "-c", "if pgrep -qx ghostty; then osascript -e 'tell application \"Ghostty\" to new window'; else open -a \"$HOME/Applications/Ghostty.app\"; fi"] }
 "super + E" = { exec = ["sh", "-c", "open \"$HOME\""] }                                # file manager (Finder)
 "super + D" = { exec = ["open", "-a", "Apps"] }                                           # launcher
 

@@ -5,7 +5,7 @@ The repo holds three Stow packages that each mirror `$HOME`:
 
 - **`shared/`**: used on both machines (zsh, ghostty, kitty, nvim, fastfetch, cava)
 - **`linux/`**: Arch / Hyprland only
-- **`mac/`**: macOS only (Rift tiling, Ghostty macOS overrides; AeroSpace kept as a fallback)
+- **`mac/`**: macOS only (Rift tiling, Ghostty macOS overrides, Caps Lock → Esc)
 
 ---
 
@@ -38,9 +38,7 @@ The repo holds three Stow packages that each mirror `$HOME`:
 └── mac/
     ├── .config/
     │   ├── rift/           # config.toml: Rift tiling, Hyprland keybinds on ALT, animations, 3-finger swipes
-    │   ├── aerospace/      # fallback WM (start-at-login off), same keybinds
-    │   ├── ghostty/platform  # macOS font fallback, hidden titlebar, blur
-    │   └── swipeareospace/   # SwipeAeroSpace (AeroSpace fallback only; Rift has swipes built in)
+    │   └── ghostty/platform  # macOS font fallback, hidden titlebar, blur, quit on last window
     └── Library/LaunchAgents/local.capslock-to-escape.plist   # Caps Lock = Esc at every login
 ```
 
