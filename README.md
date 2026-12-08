@@ -39,7 +39,8 @@ The repo holds three Stow packages that each mirror `$HOME`:
     └── .config/
         ├── aerospace/      # aerospace.toml: Hyprland keybinds on ALT (Option)
         ├── ghostty/platform  # macOS font fallback, hidden titlebar, blur
-        └── swipeareospace/   # SwipeAeroSpace: 3-finger left/right = workspaces
+        ├── swipeareospace/   # SwipeAeroSpace: 3-finger left/right = workspaces
+    Library/LaunchAgents/local.capslock-to-escape.plist   # Caps Lock = Esc at every login
 ```
 
 > The repo must be cloned to **`~/stow/config`**. A few scripts (e.g.
