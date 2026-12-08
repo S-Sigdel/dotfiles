@@ -13,7 +13,8 @@ persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
 
 after-startup-command = [
     # thin steel-blue gradient border on the focused window (hyprland active_border)
-    'exec-and-forget /opt/homebrew/bin/borders style=round width=4.0 hidpi=on active_color="gradient(top_left=0xcca9c2d6,bottom_right=0xcc8fa6ba)" inactive_color=0x08ffffff',
+    # (borders draws OUTSIDE the window, so the gaps below leave room for it)
+    'exec-and-forget /opt/homebrew/bin/borders style=round width=3.0 hidpi=on active_color="gradient(top_left=0xcca9c2d6,bottom_right=0xcc8fa6ba)" inactive_color=0x00000000',
 ]
 
 enable-normalization-flatten-containers = true
@@ -25,14 +26,15 @@ accordion-padding = 30
 # keep the mouse with the focused window when changing monitor
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
-# hyprland: gaps_in = 2 (per side), gaps_out = 5
+# Hyprland uses gaps_in = 2 / gaps_out = 5, but there the border sits inside
+# the window. Here it sits outside, so the gaps are wider to fit it.
 [gaps]
-inner.horizontal = 4
-inner.vertical   = 4
-outer.left       = 5
-outer.right      = 5
-outer.top        = 5
-outer.bottom     = 5
+inner.horizontal = 10
+inner.vertical   = 10
+outer.left       = 8
+outer.right      = 8
+outer.top        = 8
+outer.bottom     = 8
 
 [key-mapping]
 preset = 'qwerty'
@@ -106,3 +108,9 @@ j = 'resize height +40'
 equal = 'balance-sizes'
 esc   = 'mode main'
 enter = 'mode main'
+
+# Messages' main window has no title, so AeroSpace mistakes it for a dialog
+# and floats it. Tile it like every other app.
+[[on-window-detected]]
+if.app-id = 'com.apple.MobileSMS'
+run = 'layout tiling'
