@@ -1,54 +1,69 @@
-# Dotfiles (Arch Linux + Hyprland, managed with GNU Stow)
+# Dotfiles (Arch Linux + Hyprland, macOS + AeroSpace, managed with GNU Stow)
 
-My personal configuration for an Arch Linux / Hyprland desktop. Everything lives
-in a single Stow package (`config/`) that mirrors `$HOME`, so one `stow` command
-symlinks the whole setup into place.
+My personal configuration for an Arch Linux / Hyprland desktop and a MacBook.
+The repo holds three Stow packages that each mirror `$HOME`:
+
+- **`shared/`**: used on both machines (zsh, ghostty, kitty, nvim, fastfetch, cava)
+- **`linux/`**: Arch / Hyprland only
+- **`mac/`**: macOS only (AeroSpace tiling, Ghostty macOS overrides)
 
 ---
 
 ## 📂 Layout
 
 ```
-~/stow/                     # stow directory
-└── config/                 # this repo = the stow package (mirrors $HOME)
-    ├── .zshrc
-    ├── .config/
-    │   ├── hypr/           # Hyprland (Lua config), hyprlock, hyprpaper, scripts
-    │   │   ├── scripts/    # wallpaper, lock, recorder, battery, visualizer, brave theme, ...
-    │   │   ├── wallspill/  # Quickshell overlay: wallpapers "spill" in, live (video/gif) wallpapers
-    │   │   └── flip3d/     # Quickshell Vista-style Flip 3D window switcher
-    │   ├── waybar/         # status bar + scripts (power menu, ...)
-    │   ├── swaync/         # notification centre
-    │   ├── swayosd/        # volume / brightness OSD
-    │   ├── rofi/           # launcher + clipboard picker themes
-    │   ├── cava/           # desktop audio visualizer config
-    │   ├── ghostty/  kitty/  nvim/  fastfetch/  dunst/  flameshot/  satty/  gtk-3.0/
-    │   ├── systemd/user/   # waybar, swaync, battery-watch units
-    │   ├── brave-flags.conf
-    │   └── brave-theme/    # GENERATED (git-ignored) — see "Brave glass theme"
-    └── .local/
-        ├── bin/            # small helper scripts
-        └── share/          # .desktop overrides, icons, rofi themes
+~/stow/config/              # this repo = the stow directory
+├── shared/
+│   ├── .zshrc              # one zshrc, per-OS bits in a `case "$OSTYPE"` block
+│   └── .config/
+│       ├── ghostty/        # config (+ `config-file = ?platform` per-OS include), shaders
+│       └── kitty/  nvim/  fastfetch/  cava/
+├── linux/
+│   ├── .config/
+│   │   ├── hypr/           # Hyprland (Lua config), hyprlock, hyprpaper, scripts
+│   │   │   ├── scripts/    # wallpaper, lock, recorder, battery, visualizer, brave theme, ...
+│   │   │   ├── wallspill/  # Quickshell overlay: wallpapers "spill" in, live (video/gif) wallpapers
+│   │   │   └── flip3d/     # Quickshell Vista-style Flip 3D window switcher
+│   │   ├── waybar/         # status bar + scripts (power menu, ...)
+│   │   ├── swaync/         # notification centre
+│   │   ├── swayosd/        # volume / brightness OSD
+│   │   ├── rofi/           # launcher + clipboard picker themes
+│   │   ├── dunst/  flameshot/  satty/  gtk-3.0/
+│   │   ├── systemd/user/   # waybar, swaync, battery-watch units
+│   │   ├── brave-flags.conf
+│   │   └── brave-theme/    # GENERATED (git-ignored) — see "Brave glass theme"
+│   └── .local/
+│       ├── bin/            # small helper scripts
+│       └── share/          # .desktop overrides, icons, rofi themes
+└── mac/
+    └── .config/
+        ├── aerospace/      # aerospace.toml: Hyprland keybinds on ALT (Option)
+        └── ghostty/platform  # macOS font fallback, hidden titlebar, blur
 ```
 
-> The repo must be cloned to **`~/stow/config`** — a few scripts (e.g.
+> The repo must be cloned to **`~/stow/config`**. A few scripts (e.g.
 > `hypr/scripts/brave-theme.py`) refer to that path directly.
 
 ---
 
 ## 🚀 Setup
 
+### Arch Linux
+
 ```bash
 sudo pacman -S --needed git stow
 git clone https://github.com/S-Sigdel/dotfiles.git ~/stow/config
-cd ~/stow
-stow -n -v -t ~ config      # dry run: lists conflicts with files already in $HOME
-stow -v -t ~ config         # create the symlinks
+cd ~/stow/config
+stow -n -v -t ~ shared linux   # dry run: lists conflicts with files already in $HOME
+stow -v -t ~ shared linux      # create the symlinks
 ```
 
 If the dry run reports conflicts ("existing target is not owned by stow"),
-back up / remove those files in `$HOME` first, or use `stow --adopt -t ~ config`
+back up / remove those files in `$HOME` first, or use `stow --adopt -t ~ shared linux`
 to pull them into the repo and then `git diff` to review what changed.
+
+Coming from the old single-package layout? Unlink it first:
+`cd ~/stow && stow -D -t ~ config`, then run the two commands above.
 
 Then enable the user services:
 
@@ -57,7 +72,30 @@ systemctl --user daemon-reload
 systemctl --user enable --now waybar swaync battery-watch
 ```
 
-### Dependencies
+### macOS
+
+Homebrew needs admin once to install; nothing after that does. Apps go to
+`~/Applications` so later updates need no admin either.
+
+```bash
+export HOMEBREW_CASK_OPTS="--appdir=$HOME/Applications"
+brew install --cask nikitabobko/tap/aerospace ghostty font-jetbrains-mono-nerd-font
+brew install stow neovim zoxide fastfetch powerlevel10k FelixKratz/formulae/borders
+git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
+git clone https://github.com/S-Sigdel/dotfiles.git ~/stow/config
+cd ~/stow/config && stow -v -t ~ shared mac
+open ~/Applications/AeroSpace.app   # then allow it in Privacy & Security → Accessibility
+```
+
+**AeroSpace keys** (SUPER on Linux = ⌥ Option on the Mac): `⌥↩` terminal,
+`⌥Q` close, `⌥W` fullscreen, `⌥V` float, `⌥O` toggle split, `⌥hjkl` focus
+(h/l hop to the next non-empty workspace at the edge), `⌥⇧hjkl` move,
+`⌥1-0` / `⌥⇧1-0` workspaces, `⌥S` / `⌥⇧S` scratchpad, `⌥R` resize mode,
+`⌥Tab` cycle windows, `⌥E` Finder, `⌥D` apps, `⌥⇧Y` lock, `⌥⇧C` reload.
+The current workspace number shows in the menu bar; JankyBorders draws the
+steel-blue focus border.
+
+### Dependencies (Linux)
 
 Hyprland (Lua config), hyprlock, hyprpaper, [awww](https://github.com/LGFae/awww)
 (animated / live wallpapers; hyprpaper is the fallback), quickshell (`qs`), waybar,
@@ -70,7 +108,7 @@ imagemagick (`magick`), ffmpeg, jq, playerctl, python3, brave.
 
 ```bash
 cd ~/stow/config && git pull
-cd ~/stow && stow -v -R -t ~ config     # restow: picks up new / removed files
+stow -v -R -t ~ shared linux   # on the Mac: shared mac
 ```
 
 New files inside an already-linked directory (e.g. `~/.config/hypr` is one
@@ -93,11 +131,11 @@ theme (`scripts/brave-theme.py`).
 Chrome/Brave themes can't be transparent, so `hypr/scripts/brave-theme.py` fakes
 it: it renders the slice of the wallpaper behind Brave's tab strip and toolbar,
 blurred and tinted, into an unpacked theme extension at
-`~/stow/config/.config/brave-theme/` (generated, git-ignored).
+`~/stow/config/linux/.config/brave-theme/` (generated, git-ignored).
 
 One-time setup: run it once (or change the wallpaper), then in Brave open
 `brave://extensions`, enable **Developer mode**, **Load unpacked** and pick
-`~/stow/config/.config/brave-theme`.
+`~/stow/config/linux/.config/brave-theme`.
 
 **When it updates:** Brave only reads a theme from disk when it loads the
 extension, i.e. at **startup** (or when you press ↻ on the theme in

@@ -9,7 +9,7 @@ tiled at the top-left of the monitor, blurred like Hyprland's own blur. With
 Brave tiled or maximised there it reads as see-through glass; colours for text,
 icons and the address bar come from the wallpaper's hues (as in cava-colors.py).
 
-Writes an unpacked theme extension to ~/stow/config/.config/brave-theme (Brave
+Writes an unpacked theme extension to ~/stow/config/linux/.config/brave-theme (Brave
 remembers the folder it was loaded from, so the path must stay put; generated,
 so git-ignored). Brave shows each new build when it next starts (or on ↻ in
 brave://extensions): it only reads a theme when loading the extension, nothing
@@ -23,7 +23,7 @@ import subprocess
 import sys
 import time
 
-OUT = os.path.expanduser("~/stow/config/.config/brave-theme")
+OUT = os.path.expanduser("~/stow/config/linux/.config/brave-theme")
 HEIGHT = 140   # tab strip + toolbar + a margin, in logical px
 
 sys.dont_write_bytecode = True   # no __pycache__ in the repo

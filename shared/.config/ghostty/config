@@ -20,3 +20,6 @@ confirm-close-surface = false
 # cold-starting GTK + GPU + shaders every time.
 gtk-single-instance = true
 quit-after-last-window-closed = false
+
+# per-OS overrides: linux/.config/ghostty/platform or mac/.config/ghostty/platform
+config-file = ?platform

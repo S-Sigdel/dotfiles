@@ -1,0 +1,108 @@
+# AeroSpace: Hyprland-style tiling for macOS.
+# Mirrors linux/.config/hypr/hyprland.lua. SUPER on Linux = ALT (Option) here,
+# because CMD is taken by macOS itself (cmd-q, cmd-w, cmd-tab, cmd-space ...).
+# Reloads automatically on save (or alt-shift-c)
+
+config-version = 2
+
+start-at-login = true
+auto-reload-config = true
+
+# workspaces 1-10 always exist (the scratchpad "S" only while it has windows)
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+
+after-startup-command = [
+    # thin steel-blue gradient border on the focused window (hyprland active_border)
+    'exec-and-forget /opt/homebrew/bin/borders style=round width=4.0 hidpi=on active_color="gradient(top_left=0xcca9c2d6,bottom_right=0xcc8fa6ba)" inactive_color=0x08ffffff',
+]
+
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+accordion-padding = 30
+
+# keep the mouse with the focused window when changing monitor
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+# hyprland: gaps_in = 2 (per side), gaps_out = 5
+[gaps]
+inner.horizontal = 4
+inner.vertical   = 4
+outer.left       = 5
+outer.right      = 5
+outer.top        = 5
+outer.bottom     = 5
+
+[key-mapping]
+preset = 'qwerty'
+
+[mode.main.binding]
+# ---- apps ----
+alt-enter = 'exec-and-forget open -n ~/Applications/Ghostty.app'   # SUPER+Return terminal
+alt-e     = 'exec-and-forget open ~'                               # SUPER+E file manager (Finder)
+alt-d     = 'exec-and-forget open -a Apps'                         # SUPER+D launcher (macOS Apps grid)
+
+# ---- windows ----
+alt-q = 'close'                                   # SUPER+Q
+alt-v = 'layout floating tiling'                  # SUPER+V float toggle
+alt-w = 'fullscreen'                              # SUPER+W
+alt-o = 'layout tiles horizontal vertical'        # SUPER+O togglesplit
+alt-shift-y = 'exec-and-forget pmset displaysleepnow'   # SUPER+SHIFT+Y lock
+
+# ---- vim-style focus / move ----
+# h/l: focus within the workspace; at the edge, hop to the neighbouring
+# non-empty workspace (no wrap-around), like focus_or_hop() in hyprland.lua
+alt-h = 'exec-and-forget /opt/homebrew/bin/aerospace focus left  --boundaries-action fail || /opt/homebrew/bin/aerospace workspace prev'
+alt-l = 'exec-and-forget /opt/homebrew/bin/aerospace focus right --boundaries-action fail || /opt/homebrew/bin/aerospace workspace next'
+alt-j = 'focus down'
+alt-k = 'focus up'
+alt-shift-h = 'move left'
+alt-shift-j = 'move down'
+alt-shift-k = 'move up'
+alt-shift-l = 'move right'
+
+# ---- workspaces 1-10 ----
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
+alt-8 = 'workspace 8'
+alt-9 = 'workspace 9'
+alt-0 = 'workspace 10'
+alt-shift-1 = 'move-node-to-workspace 1'
+alt-shift-2 = 'move-node-to-workspace 2'
+alt-shift-3 = 'move-node-to-workspace 3'
+alt-shift-4 = 'move-node-to-workspace 4'
+alt-shift-5 = 'move-node-to-workspace 5'
+alt-shift-6 = 'move-node-to-workspace 6'
+alt-shift-7 = 'move-node-to-workspace 7'
+alt-shift-8 = 'move-node-to-workspace 8'
+alt-shift-9 = 'move-node-to-workspace 9'
+alt-shift-0 = 'move-node-to-workspace 10'
+
+# ---- window cycling (SUPER+TAB flip3d) ----
+alt-tab       = 'focus dfs-next --boundaries-action wrap-around-the-workspace'
+alt-shift-tab = 'focus dfs-prev --boundaries-action wrap-around-the-workspace'
+
+# ---- scratchpad (SUPER+S special:magic) ----
+alt-s       = 'exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-workspaces --focused)" = S ] && /opt/homebrew/bin/aerospace workspace-back-and-forth || /opt/homebrew/bin/aerospace workspace S'
+alt-shift-s = 'move-node-to-workspace S'
+
+# ---- resize mode (SUPER+R, then hjkl, Esc to leave) ----
+alt-r = 'mode resize'
+
+# ---- aerospace itself ----
+alt-shift-c = 'reload-config'
+
+[mode.resize.binding]
+h = 'resize width -40'
+l = 'resize width +40'
+k = 'resize height -40'
+j = 'resize height +40'
+equal = 'balance-sizes'
+esc   = 'mode main'
+enter = 'mode main'

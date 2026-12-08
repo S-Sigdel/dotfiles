@@ -1,0 +1,13 @@
+# macOS-only Ghostty settings (included from shared/.config/ghostty/config)
+
+# TX-02 first if it's installed, otherwise JetBrainsMono Nerd Font (brew cask)
+font-family = ""
+font-family = "TX-02"
+font-family = "JetBrainsMono Nerd Font"
+
+# no title bar, like gtk-titlebar = false on Linux
+macos-titlebar-style = hidden
+# Option behaves as Alt inside the terminal (zsh/vim bindings)
+macos-option-as-alt = true
+# frosted glass behind the 0.9 opacity, like Hyprland blur
+background-blur = 20
