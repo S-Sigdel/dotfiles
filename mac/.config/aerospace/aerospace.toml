@@ -5,7 +5,8 @@
 
 config-version = 2
 
-start-at-login = true
+# switched to Rift (mac/.config/rift); set back to true to use AeroSpace again
+start-at-login = false
 auto-reload-config = true
 
 # workspaces 1-10 always exist (the scratchpad "S" only while it has windows)

@@ -1,11 +1,11 @@
-# Dotfiles (Arch Linux + Hyprland, macOS + AeroSpace, managed with GNU Stow)
+# Dotfiles (Arch Linux + Hyprland, macOS + Rift, managed with GNU Stow)
 
 My personal configuration for an Arch Linux / Hyprland desktop and a MacBook.
 The repo holds three Stow packages that each mirror `$HOME`:
 
 - **`shared/`**: used on both machines (zsh, ghostty, kitty, nvim, fastfetch, cava)
 - **`linux/`**: Arch / Hyprland only
-- **`mac/`**: macOS only (AeroSpace tiling, Ghostty macOS overrides)
+- **`mac/`**: macOS only (Rift tiling, Ghostty macOS overrides; AeroSpace kept as a fallback)
 
 ---
 
@@ -37,9 +37,10 @@ The repo holds three Stow packages that each mirror `$HOME`:
 │       └── share/          # .desktop overrides, icons, rofi themes
 └── mac/
     ├── .config/
-    │   ├── aerospace/      # aerospace.toml: Hyprland keybinds on ALT (Option)
+    │   ├── rift/           # config.toml: Rift tiling, Hyprland keybinds on ALT, animations, 3-finger swipes
+    │   ├── aerospace/      # fallback WM (start-at-login off), same keybinds
     │   ├── ghostty/platform  # macOS font fallback, hidden titlebar, blur
-    │   └── swipeareospace/   # SwipeAeroSpace: 3-finger left/right = workspaces
+    │   └── swipeareospace/   # SwipeAeroSpace (AeroSpace fallback only; Rift has swipes built in)
     └── Library/LaunchAgents/local.capslock-to-escape.plist   # Caps Lock = Esc at every login
 ```
 
@@ -81,24 +82,25 @@ Homebrew needs admin once to install; nothing after that does. Apps go to
 
 ```bash
 export HOMEBREW_CASK_OPTS="--appdir=$HOME/Applications"
-brew install --cask nikitabobko/tap/aerospace ghostty font-jetbrains-mono-nerd-font
-brew install --cask mediosz/tap/swipeaerospace   # trackpad swipes for AeroSpace
+brew install acsandmann/tap/rift
+brew install --cask ghostty font-jetbrains-mono-nerd-font
 brew install stow neovim zoxide fastfetch powerlevel10k FelixKratz/formulae/borders
 git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
 git clone https://github.com/S-Sigdel/dotfiles.git ~/stow/config
 cd ~/stow/config && stow -v -t ~ shared mac
-open ~/Applications/AeroSpace.app   # then allow it in Privacy & Security → Accessibility
+rift service install && rift service start   # then allow rift in Privacy & Security → Accessibility
 ```
 
-**AeroSpace keys** (SUPER on Linux = ⌥ Option on the Mac): `⌥↩` terminal,
-`⌥Q` close, `⌥W` fullscreen, `⌥V` float, `⌥O` toggle split, `⌥hjkl` focus
-(h/l hop to the next non-empty workspace at the edge), `⌥⇧hjkl` move,
-`⌥1-0` / `⌥⇧1-0` workspaces, `⌥S` / `⌥⇧S` scratchpad, `⌥R` resize mode,
+**Rift keys** (SUPER on Linux = ⌥ Option on the Mac): `⌥↩` terminal,
+`⌥Q` close, `⌥W` fullscreen, `⌥V` float, `⌥O` toggle split, `⌥hjkl` focus,
+`⌥⇧hjkl` move, `⌥1-0` / `⌥⇧1-0` workspaces (pressing the current one jumps
+back), `⌥S` / `⌥⇧S` scratchpad, `⌥R` resize mode (hjkl, `=` balance, Esc),
 `⌥Tab` cycle windows, `⌥E` Finder, `⌥D` apps, `⌥⇧Y` lock, `⌥⇧C` reload.
-The current workspace number shows in the menu bar; JankyBorders draws the
-steel-blue focus border.
+`⌥` + left/right drag moves/resizes a window. BSP layout (like dwindle) with
+animations; the menu bar shows the current workspace number; Rift starts
+JankyBorders for the steel-blue focus border.
 
-**Trackpad:** SwipeAeroSpace takes 3-finger left/right (workspaces);
+**Trackpad:** Rift takes 3-finger left/right (workspaces, animated);
 macOS Spaces are moved to 4 fingers; Mission Control stays on 3-finger up
 (System Settings → Trackpad → More Gestures).
 

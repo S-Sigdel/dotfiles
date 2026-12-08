@@ -1,0 +1,169 @@
+# Rift: Hyprland-style tiling for macOS, with animations and trackpad swipes.
+# Mirrors linux/.config/hypr/hyprland.lua. SUPER on Linux = ALT (Option) here,
+# because CMD is taken by macOS itself (cmd-q, cmd-w, cmd-tab, cmd-space ...).
+# Full option reference: /opt/homebrew/opt/rift/share/rift/rift.default.toml
+# Hot-reloads on save (or Alt+Shift+C).
+
+[settings]
+# smooth window + workspace animations (the reason we left AeroSpace)
+animate = true
+animation_duration = 0.25
+animation_fps = 0.0
+animation_easing = "ease_out_cubic"
+
+# manage every desktop (Rift's default is to ignore them until toggled)
+default_disable = false
+
+# hyprland: follow_mouse = 1
+focus_follows_mouse = true
+mouse_follows_focus = true
+mouse_hides_on_focus = false
+
+auto_switch_workspace_on_activation = true
+auto_focus_blacklist = []
+
+run_on_start = [
+  # thin steel-blue gradient border on the focused window (hyprland active_border)
+  "/opt/homebrew/bin/borders style=round width=3.0 hidpi=on active_color=gradient(top_left=0xcca9c2d6,bottom_right=0xcc8fa6ba) inactive_color=0x00000000",
+]
+
+hot_reload = true
+
+[settings.layout]
+# bsp + split along the longer side = Hyprland's dwindle
+mode = "bsp"
+window_insertion_point = "next_to_selection"
+exit_fullscreen_on_move_focus = false
+
+[settings.layout.bsp]
+split_by_aspect_ratio = true
+
+# borders draw OUTSIDE the window, so leave room for them
+[settings.layout.gaps.outer]
+top = 8
+left = 8
+bottom = 8
+right = 8
+
+[settings.layout.gaps.inner]
+horizontal = 10
+vertical = 10
+
+[settings.ui.mission_control]
+enabled = false
+
+[settings.ui.menu_bar]
+# just the current workspace number in the menu bar
+enabled = true
+display_style = "text"
+active_label = "index"
+
+# 3-finger left/right = workspaces (macOS Spaces stay on 4 fingers)
+[settings.gestures]
+enabled = true
+consume_dock_swipe = true
+invert_horizontal_swipe = false
+swipe_vertical_tolerance = 0.4
+skip_empty = true
+fingers = 3
+distance_pct = 0.08
+haptics_enabled = true
+
+# hyprland: SUPER + left-drag move, SUPER + right-drag resize
+[settings.drag_drop]
+enabled = true
+modifier = "alt"
+action1 = "move"
+action2 = "resize"
+drop_action = "swap"
+drop_zone_fraction = 0.25
+preview = true
+
+[virtual_workspaces]
+mode = "per_display"
+enabled = true
+# 1-10 like Hyprland, plus "S" as the scratchpad (special:magic)
+default_workspace_count = 11
+workspace_names = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "S"]
+auto_assign_windows = true
+preserve_focus_per_workspace = true
+restore_windows_to_active_workspace = false
+# pressing Alt+S (or Alt+N) for the workspace you're on jumps back to the last one
+workspace_auto_back_and_forth = true
+switch_back_when_empty = false
+prevent_wrapping = true
+reapply_app_rules_on_title_change = false
+
+workspace_rules = []
+app_rules = []
+
+[modifier_combinations]
+super = "Alt"
+supershift = "Alt + Shift"
+
+[keys]
+# ---- apps ----
+"super + Enter" = { exec = ["sh", "-c", "open -n \"$HOME/Applications/Ghostty.app\""] }  # terminal
+"super + E" = { exec = ["sh", "-c", "open \"$HOME\""] }                                # file manager (Finder)
+"super + D" = { exec = ["open", "-a", "Apps"] }                                           # launcher
+
+# ---- windows ----
+"super + Q" = "close_window"
+"super + V" = "toggle_window_floating"
+"super + W" = "toggle_fullscreen"
+"super + O" = "toggle_orientation"                                    # togglesplit
+"supershift + Y" = { exec = ["pmset", "displaysleepnow"] }            # lock
+"super + Tab" = "next_window"
+"supershift + Tab" = "prev_window"
+
+# ---- vim-style focus / move ----
+"super + H" = { move_focus = "left" }
+"super + J" = { move_focus = "down" }
+"super + K" = { move_focus = "up" }
+"super + L" = { move_focus = "right" }
+"supershift + H" = { move_node = "left" }
+"supershift + J" = { move_node = "down" }
+"supershift + K" = { move_node = "up" }
+"supershift + L" = { move_node = "right" }
+
+# ---- workspaces 1-10 (Rift counts from 0) ----
+"super + 1" = { switch_to_workspace = 0 }
+"super + 2" = { switch_to_workspace = 1 }
+"super + 3" = { switch_to_workspace = 2 }
+"super + 4" = { switch_to_workspace = 3 }
+"super + 5" = { switch_to_workspace = 4 }
+"super + 6" = { switch_to_workspace = 5 }
+"super + 7" = { switch_to_workspace = 6 }
+"super + 8" = { switch_to_workspace = 7 }
+"super + 9" = { switch_to_workspace = 8 }
+"super + 0" = { switch_to_workspace = 9 }
+"supershift + 1" = { move_window_to_workspace = 0 }
+"supershift + 2" = { move_window_to_workspace = 1 }
+"supershift + 3" = { move_window_to_workspace = 2 }
+"supershift + 4" = { move_window_to_workspace = 3 }
+"supershift + 5" = { move_window_to_workspace = 4 }
+"supershift + 6" = { move_window_to_workspace = 5 }
+"supershift + 7" = { move_window_to_workspace = 6 }
+"supershift + 8" = { move_window_to_workspace = 7 }
+"supershift + 9" = { move_window_to_workspace = 8 }
+"supershift + 0" = { move_window_to_workspace = 9 }
+
+# ---- scratchpad (SUPER+S special:magic) ----
+"super + S" = { switch_to_workspace = 10 }
+"supershift + S" = { move_window_to_workspace = 10 }
+
+# ---- resize mode (SUPER+R, then hjkl, Esc to leave) ----
+"super + R" = { binding_mode = "resize" }
+
+# ---- rift itself ----
+"supershift + C" = "reload_config"
+
+# keep every [keys] entry above this line (TOML scoping)
+[binding_modes.resize]
+"H" = { resize_window_shrink = "horizontal" }
+"L" = { resize_window_grow = "horizontal" }
+"K" = { resize_window_shrink = "vertical" }
+"J" = { resize_window_grow = "vertical" }
+"Equal" = "balance"
+"Escape" = { binding_mode = "default" }
+"Enter" = { binding_mode = "default" }
