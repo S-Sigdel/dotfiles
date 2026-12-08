@@ -98,7 +98,7 @@ The current workspace number shows in the menu bar; JankyBorders draws the
 steel-blue focus border.
 
 **Trackpad:** SwipeAeroSpace takes 3-finger left/right (workspaces);
-macOS Spaces / Mission Control are moved to 4 fingers
+macOS Spaces are moved to 4 fingers; Mission Control stays on 3-finger up
 (System Settings → Trackpad → More Gestures).
 
 ### Dependencies (Linux)
