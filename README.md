@@ -37,7 +37,7 @@ The repo holds three Stow packages that each mirror `$HOME`:
 │       └── share/          # .desktop overrides, icons, rofi themes
 └── mac/
     ├── .config/
-    │   ├── rift/           # config.toml: Rift tiling, Hyprland keybinds on ALT, animations, 3-finger swipes
+    │   ├── rift/           # config.toml: Rift tiles each macOS Space, Hyprland keybinds on ALT, animations
     │   └── ghostty/platform  # macOS font fallback, hidden titlebar, blur, quit on last window
     └── Library/LaunchAgents/local.capslock-to-escape.plist   # Caps Lock = Esc at every login
 ```
@@ -87,20 +87,24 @@ git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
 git clone https://github.com/S-Sigdel/dotfiles.git ~/stow/config
 cd ~/stow/config && stow -v -t ~ shared mac
 rift service install && rift service start   # then allow rift in Privacy & Security → Accessibility
+bash ~/stow/config/macos-defaults.sh          # ⌥1-0 Spaces shortcuts, trackpad, fixed Space order
 ```
 
-**Rift keys** (SUPER on Linux = ⌥ Option on the Mac): `⌥↩` terminal,
-`⌥Q` close, `⌥W` fullscreen, `⌥V` float, `⌥O` toggle split, `⌥hjkl` focus,
-`⌥⇧hjkl` move, `⌥1-0` / `⌥⇧1-0` workspaces (pressing the current one jumps
-back), `⌥S` / `⌥⇧S` scratchpad, `⌥R` resize mode (hjkl, `=` balance, Esc),
-`⌥Tab` cycle windows, `⌥E` Finder, `⌥D` apps, `⌥⇧Y` lock, `⌥⇧C` reload.
-`⌥` + left/right drag moves/resizes a window. BSP layout (like dwindle) with
-animations; the menu bar shows the current workspace number; Rift starts
-JankyBorders for the steel-blue focus border.
+Then create Desktops 2–10 (Mission Control → **+** at the top) and log out/in once.
 
-**Trackpad:** Rift takes 3-finger left/right (workspaces, animated);
-macOS Spaces are moved to 4 fingers; Mission Control stays on 3-finger up
-(System Settings → Trackpad → More Gestures).
+**Workspaces are macOS Spaces** (Desktop 1–10), so switching slides natively;
+Rift tiles inside each one (BSP, like dwindle) with window animations.
+
+**Keys** (SUPER on Linux = ⌥ Option on the Mac): `⌥1-0` switch Space (macOS
+shortcut), `⌥↩` terminal, `⌥Q` close, `⌥W` fullscreen, `⌥V` float, `⌥O`
+toggle split, `⌥hjkl` focus, `⌥⇧hjkl` move, `⌥R` resize mode (hjkl, `=`
+balance, Esc), `⌥Tab` cycle windows, `⌥E` Finder, `⌥D` apps, `⌥Z` tile this
+Space on/off, `⌥⇧Y` lock, `⌥⇧C` reload. `⌥` + left/right drag moves/resizes a
+window. To send a window to another Space, hold its title bar and press `⌥N`.
+Rift starts JankyBorders for the steel-blue focus border.
+
+**Trackpad:** 3 or 4 fingers left/right switch Spaces (native, follows your
+fingers); 3 or 4 fingers up open Mission Control.
 
 ### Dependencies (Linux)
 

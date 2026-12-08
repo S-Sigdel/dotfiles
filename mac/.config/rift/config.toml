@@ -1,11 +1,11 @@
-# Rift: Hyprland-style tiling for macOS, with animations and trackpad swipes.
-# Mirrors linux/.config/hypr/hyprland.lua. SUPER on Linux = ALT (Option) here,
+# Rift: Hyprland-style tiling for macOS, with window animations.
+# Mirrors linux/.config/hypr/hyprland.lua; workspaces are macOS Spaces. SUPER on Linux = ALT (Option) here,
 # because CMD is taken by macOS itself (cmd-q, cmd-w, cmd-tab, cmd-space ...).
 # Full option reference: /opt/homebrew/opt/rift/share/rift/rift.default.toml
 # Hot-reloads on save (or Alt+Shift+C).
 
 [settings]
-# smooth window + workspace animations (the reason we left AeroSpace)
+# smooth window animations (move, resize, re-tile); Space switching is macOS's slide
 animate = true
 animation_duration = 0.25
 animation_fps = 0.0
@@ -53,14 +53,11 @@ vertical = 10
 enabled = false
 
 [settings.ui.menu_bar]
-# just the current workspace number in the menu bar
-enabled = true
-display_style = "text"
-active_label = "index"
+enabled = false
 
-# 3-finger left/right = workspaces (macOS Spaces stay on 4 fingers)
+# workspace swipes are macOS's own (3 fingers, native Spaces slide)
 [settings.gestures]
-enabled = true
+enabled = false
 consume_dock_swipe = true
 invert_horizontal_swipe = false
 swipe_vertical_tolerance = 0.4
@@ -80,19 +77,10 @@ drop_zone_fraction = 0.25
 preview = true
 
 [virtual_workspaces]
-mode = "per_display"
-enabled = true
-# 1-10 like Hyprland, plus "S" as the scratchpad (special:magic)
-default_workspace_count = 11
-workspace_names = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "S"]
-auto_assign_windows = true
-preserve_focus_per_workspace = true
-restore_windows_to_active_workspace = false
-# pressing Alt+S (or Alt+N) for the workspace you're on jumps back to the last one
-workspace_auto_back_and_forth = true
-switch_back_when_empty = false
-prevent_wrapping = true
-reapply_app_rules_on_title_change = false
+# Workspaces are macOS Spaces (Desktop 1-10), so switching gets the native
+# slide animation. Rift only tiles inside each Space. Alt+1-0 are macOS's
+# "Switch to Desktop N" shortcuts (set in System Settings, not here).
+enabled = false
 
 workspace_rules = []
 app_rules = []
@@ -127,31 +115,10 @@ supershift = "Alt + Shift"
 "supershift + K" = { move_node = "up" }
 "supershift + L" = { move_node = "right" }
 
-# ---- workspaces 1-10 (Rift counts from 0) ----
-"super + 1" = { switch_to_workspace = 0 }
-"super + 2" = { switch_to_workspace = 1 }
-"super + 3" = { switch_to_workspace = 2 }
-"super + 4" = { switch_to_workspace = 3 }
-"super + 5" = { switch_to_workspace = 4 }
-"super + 6" = { switch_to_workspace = 5 }
-"super + 7" = { switch_to_workspace = 6 }
-"super + 8" = { switch_to_workspace = 7 }
-"super + 9" = { switch_to_workspace = 8 }
-"super + 0" = { switch_to_workspace = 9 }
-"supershift + 1" = { move_window_to_workspace = 0 }
-"supershift + 2" = { move_window_to_workspace = 1 }
-"supershift + 3" = { move_window_to_workspace = 2 }
-"supershift + 4" = { move_window_to_workspace = 3 }
-"supershift + 5" = { move_window_to_workspace = 4 }
-"supershift + 6" = { move_window_to_workspace = 5 }
-"supershift + 7" = { move_window_to_workspace = 6 }
-"supershift + 8" = { move_window_to_workspace = 7 }
-"supershift + 9" = { move_window_to_workspace = 8 }
-"supershift + 0" = { move_window_to_workspace = 9 }
-
-# ---- scratchpad (SUPER+S special:magic) ----
-"super + S" = { switch_to_workspace = 10 }
-"supershift + S" = { move_window_to_workspace = 10 }
+# ---- workspaces ----
+# Alt+1-0 switch macOS Spaces (system shortcut). To send a window to another
+# Space: hold its title bar and press Alt+N. Alt+Z stops/starts tiling here.
+"super + Z" = "toggle_space_activated"
 
 # ---- resize mode (SUPER+R, then hjkl, Esc to leave) ----
 "super + R" = { binding_mode = "resize" }
