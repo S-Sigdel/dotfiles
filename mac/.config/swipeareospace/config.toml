@@ -1,0 +1,18 @@
+# SwipeAeroSpace: trackpad gestures for AeroSpace (directory name is spelled
+# "swipeareospace" on purpose, that's what the app reads). macOS's own
+# Space/Mission Control swipes are moved to 4 fingers so 3 fingers is free.
+
+# 3-finger left/right: previous/next workspace, like the Hyprland setup
+fingers = "Three"
+natural = true
+threshold = 1.0
+# no wrap-around and skip empty workspaces, same as focus_or_hop / mouse_down
+wrap = false
+skip-empty = true
+multiSwipe = true
+maxSteps = 5
+
+# 3-finger swipe up: workspace overview (Flip 3D's job on Hyprland)
+swipeUpOverview = true
+swipeUpFingers = "Three"
+show-empty-workspaces = false

@@ -38,7 +38,8 @@ The repo holds three Stow packages that each mirror `$HOME`:
 └── mac/
     └── .config/
         ├── aerospace/      # aerospace.toml: Hyprland keybinds on ALT (Option)
-        └── ghostty/platform  # macOS font fallback, hidden titlebar, blur
+        ├── ghostty/platform  # macOS font fallback, hidden titlebar, blur
+        └── swipeareospace/   # SwipeAeroSpace: 3-finger swipe = workspaces, swipe up = overview
 ```
 
 > The repo must be cloned to **`~/stow/config`**. A few scripts (e.g.
@@ -80,6 +81,7 @@ Homebrew needs admin once to install; nothing after that does. Apps go to
 ```bash
 export HOMEBREW_CASK_OPTS="--appdir=$HOME/Applications"
 brew install --cask nikitabobko/tap/aerospace ghostty font-jetbrains-mono-nerd-font
+brew install --cask mediosz/tap/swipeaerospace   # trackpad swipes for AeroSpace
 brew install stow neovim zoxide fastfetch powerlevel10k FelixKratz/formulae/borders
 git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
 git clone https://github.com/S-Sigdel/dotfiles.git ~/stow/config
@@ -94,6 +96,10 @@ open ~/Applications/AeroSpace.app   # then allow it in Privacy & Security → Ac
 `⌥Tab` cycle windows, `⌥E` Finder, `⌥D` apps, `⌥⇧Y` lock, `⌥⇧C` reload.
 The current workspace number shows in the menu bar; JankyBorders draws the
 steel-blue focus border.
+
+**Trackpad:** SwipeAeroSpace takes 3-finger left/right (workspaces) and
+3-finger up (overview); macOS Spaces / Mission Control are moved to 4 fingers
+(System Settings → Trackpad → More Gestures).
 
 ### Dependencies (Linux)
 
