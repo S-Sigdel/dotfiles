@@ -22,10 +22,7 @@ mouse_hides_on_focus = false
 auto_switch_workspace_on_activation = true
 auto_focus_blacklist = []
 
-run_on_start = [
-  # thin steel-blue gradient border on the focused window (hyprland active_border)
-  "/opt/homebrew/bin/borders style=round width=3.0 hidpi=on active_color=gradient(top_left=0xcca9c2d6,bottom_right=0xcc8fa6ba) inactive_color=0x00000000",
-]
+run_on_start = []
 
 hot_reload = true
 
@@ -38,16 +35,16 @@ exit_fullscreen_on_move_focus = false
 [settings.layout.bsp]
 split_by_aspect_ratio = true
 
-# borders draw OUTSIDE the window, so leave room for them
+# hyprland: gaps_out = 5, gaps_in = 2 (per side, so 4 between windows)
 [settings.layout.gaps.outer]
-top = 8
-left = 8
-bottom = 8
-right = 8
+top = 5
+left = 5
+bottom = 5
+right = 5
 
 [settings.layout.gaps.inner]
-horizontal = 10
-vertical = 10
+horizontal = 4
+vertical = 4
 
 [settings.ui.mission_control]
 enabled = false

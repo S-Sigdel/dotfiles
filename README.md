@@ -82,7 +82,7 @@ Homebrew needs admin once to install; nothing after that does. Apps go to
 export HOMEBREW_CASK_OPTS="--appdir=$HOME/Applications"
 brew install acsandmann/tap/rift
 brew install --cask ghostty font-jetbrains-mono-nerd-font
-brew install stow neovim zoxide fastfetch powerlevel10k FelixKratz/formulae/borders
+brew install stow neovim zoxide fastfetch powerlevel10k
 git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
 git clone https://github.com/S-Sigdel/dotfiles.git ~/stow/config
 cd ~/stow/config && stow -v -t ~ shared mac
@@ -101,7 +101,6 @@ toggle split, `⌥hjkl` focus, `⌥⇧hjkl` move, `⌥R` resize mode (hjkl, `=`
 balance, Esc), `⌥Tab` cycle windows, `⌥E` Finder, `⌥D` apps, `⌥Z` tile this
 Space on/off, `⌥⇧Y` lock, `⌥⇧C` reload. `⌥` + left/right drag moves/resizes a
 window. To send a window to another Space, hold its title bar and press `⌥N`.
-Rift starts JankyBorders for the steel-blue focus border.
 
 **Trackpad:** 3 or 4 fingers left/right switch Spaces (native, follows your
 fingers); 3 or 4 fingers up open Mission Control.
