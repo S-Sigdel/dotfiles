@@ -38,7 +38,7 @@ The repo holds three Stow packages that each mirror `$HOME`:
 │       └── share/          # .desktop overrides, icons, rofi themes
 └── mac/
     ├── .config/
-    │   ├── rift/           # config.toml: Rift tiles each macOS Space, Hyprland keybinds on ALT, animations
+    │   ├── rift/           # config.toml: Rift tiles each macOS Space, Hyprland keybinds on ALT; desktop.pl + *.swift: glides, sending to Spaces, Space number in the menu bar
     │   └── ghostty/platform  # macOS font fallback, hidden titlebar, blur, quit on last window
     └── Library/LaunchAgents/local.capslock-to-escape.plist   # Caps Lock = Esc at every login
 ```
@@ -101,7 +101,13 @@ shortcut), `⌥↩` terminal, `⌥Q` close, `⌥W` fullscreen, `⌥V` float, `�
 toggle split, `⌥hjkl` focus, `⌥⇧hjkl` move, `⌥R` resize mode (hjkl, `=`
 balance, Esc), `⌥Tab` cycle windows, `⌥E` Finder, `⌥D` apps, `⌥Z` tile this
 Space on/off, `⌥⇧Y` lock, `⌥⇧C` reload. `⌥` + left/right drag moves/resizes a
-window. To send a window to another Space, hold its title bar and press `⌥N`.
+window. `⌥⇧1-0` sends the window to that Space and follows it. `⌥⇧HJKL` moves
+it within the Space, and H/L at the left or right edge carry it to the next
+Space. `⌥H/L` at the edge hop to the nearest Space with windows.
+
+These run `rift/desktop.pl`, which builds `desktop.swift` (private macOS API)
+and keeps it running so keys react quickly. Windows glide if Rift has the Screen
+Recording permission; without it they just jump.
 
 **Trackpad:** 3 or 4 fingers left/right switch Spaces (native, follows your
 fingers); 3 or 4 fingers up open Mission Control.

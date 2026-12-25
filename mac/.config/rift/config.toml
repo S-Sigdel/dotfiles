@@ -5,8 +5,10 @@
 # Hot-reloads on save (or Alt+Shift+C).
 
 [settings]
-# smooth window animations (move, resize, re-tile); Space switching is macOS's slide
-animate = true
+# Off: animating a resize makes every app redraw at each step, and most
+# (Electron ones especially) stutter. desktop.swift glides pictures
+# of the windows instead, while the real ones change size once underneath.
+animate = false
 animation_duration = 0.25
 animation_fps = 0.0
 animation_easing = "ease_out_cubic"
@@ -22,7 +24,11 @@ mouse_hides_on_focus = false
 auto_switch_workspace_on_activation = true
 auto_focus_blacklist = []
 
-run_on_start = []
+# Desktop number in the menu bar; changes as you lift your fingers from a swipe
+run_on_start = [
+  "sh -c 'exec \"$HOME/.config/rift/desktop.pl\" number'",
+  "sh -c 'exec \"$HOME/.config/rift/desktop.pl\" serve'",
+]
 
 hot_reload = true
 
@@ -80,7 +86,12 @@ preview = true
 enabled = false
 
 workspace_rules = []
-app_rules = []
+app_rules = [
+  # its popups left invisible, empty tiles behind
+  { app_id = "com.fasttracksoftware.adminbyrequest", manage = false },
+  # won't go below 800x600, which squeezes its neighbours to slivers
+  { app_id = "com.spotify.client", floating = true },
+]
 
 [modifier_combinations]
 super = "Alt"
@@ -95,26 +106,39 @@ supershift = "Alt + Shift"
 
 # ---- windows ----
 "super + Q" = "close_window"
-"super + V" = "toggle_window_floating"
-"super + W" = "toggle_fullscreen"
-"super + O" = "toggle_orientation"                                    # togglesplit
+"super + V" = { exec = ["sh", "-c", "exec \"$HOME/.config/rift/desktop.pl\" toggle float"] }
+"super + W" = { exec = ["sh", "-c", "exec \"$HOME/.config/rift/desktop.pl\" toggle fullscreen"] }
+"super + O" = { exec = ["sh", "-c", "exec \"$HOME/.config/rift/desktop.pl\" toggle orientation"] }  # togglesplit
 "supershift + Y" = { exec = ["pmset", "displaysleepnow"] }            # lock
 "super + Tab" = "next_window"
 "supershift + Tab" = "prev_window"
 
 # ---- vim-style focus / move ----
-"super + H" = { move_focus = "left" }
+# desktop.pl focus = move_focus, but at the screen edge hops to the next Space with windows
+"super + H" = { exec = ["sh", "-c", "exec \"$HOME/.config/rift/desktop.pl\" focus left"] }
 "super + J" = { move_focus = "down" }
 "super + K" = { move_focus = "up" }
-"super + L" = { move_focus = "right" }
-"supershift + H" = { move_node = "left" }
-"supershift + J" = { move_node = "down" }
-"supershift + K" = { move_node = "up" }
-"supershift + L" = { move_node = "right" }
+"super + L" = { exec = ["sh", "-c", "exec \"$HOME/.config/rift/desktop.pl\" focus right"] }
+# desktop.pl move = move_node, but also turns the split when nothing is on that side
+"supershift + H" = { exec = ["sh", "-c", "exec \"$HOME/.config/rift/desktop.pl\" move left"] }
+"supershift + J" = { exec = ["sh", "-c", "exec \"$HOME/.config/rift/desktop.pl\" move down"] }
+"supershift + K" = { exec = ["sh", "-c", "exec \"$HOME/.config/rift/desktop.pl\" move up"] }
+"supershift + L" = { exec = ["sh", "-c", "exec \"$HOME/.config/rift/desktop.pl\" move right"] }
 
 # ---- workspaces ----
-# Alt+1-0 switch macOS Spaces (system shortcut). To send a window to another
-# Space: hold its title bar and press Alt+N. Alt+Z stops/starts tiling here.
+# Alt+1-0 switch macOS Spaces (system shortcut, not set here).
+# Alt+Shift+1-0: send the focused window to that Space and follow it.
+"supershift + 1" = { exec = ["sh", "-c", "exec \"$HOME/.config/rift/desktop.pl\" send 1"] }
+"supershift + 2" = { exec = ["sh", "-c", "exec \"$HOME/.config/rift/desktop.pl\" send 2"] }
+"supershift + 3" = { exec = ["sh", "-c", "exec \"$HOME/.config/rift/desktop.pl\" send 3"] }
+"supershift + 4" = { exec = ["sh", "-c", "exec \"$HOME/.config/rift/desktop.pl\" send 4"] }
+"supershift + 5" = { exec = ["sh", "-c", "exec \"$HOME/.config/rift/desktop.pl\" send 5"] }
+"supershift + 6" = { exec = ["sh", "-c", "exec \"$HOME/.config/rift/desktop.pl\" send 6"] }
+"supershift + 7" = { exec = ["sh", "-c", "exec \"$HOME/.config/rift/desktop.pl\" send 7"] }
+"supershift + 8" = { exec = ["sh", "-c", "exec \"$HOME/.config/rift/desktop.pl\" send 8"] }
+"supershift + 9" = { exec = ["sh", "-c", "exec \"$HOME/.config/rift/desktop.pl\" send 9"] }
+"supershift + 0" = { exec = ["sh", "-c", "exec \"$HOME/.config/rift/desktop.pl\" send 10"] }
+# Alt+Z stops/starts tiling here.
 "super + Z" = "toggle_space_activated"
 
 # ---- resize mode (SUPER+R, then hjkl, Esc to leave) ----
