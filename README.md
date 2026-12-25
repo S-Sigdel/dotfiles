@@ -3,7 +3,7 @@
 My personal configuration for an Arch Linux / Hyprland desktop and a MacBook.
 The repo holds three Stow packages that each mirror `$HOME`:
 
-- **`shared/`**: used on both machines (zsh, ghostty, kitty, nvim, fastfetch, cava)
+- **`shared/`**: used on both machines (zsh, ghostty, nvim, fastfetch)
 - **`linux/`**: Arch / Hyprland only
 - **`mac/`**: macOS only (Rift tiling, Ghostty macOS overrides, Caps Lock → Esc)
 
@@ -17,7 +17,7 @@ The repo holds three Stow packages that each mirror `$HOME`:
 │   ├── .zshrc              # one zshrc, per-OS bits in a `case "$OSTYPE"` block
 │   └── .config/
 │       ├── ghostty/        # config (+ `config-file = ?platform` per-OS include), shaders
-│       └── kitty/  nvim/  fastfetch/  cava/
+│       └── nvim/  fastfetch/
 ├── linux/
 │   ├── .config/
 │   │   ├── hypr/           # Hyprland (Lua config), hyprlock, hyprpaper, scripts
@@ -28,6 +28,7 @@ The repo holds three Stow packages that each mirror `$HOME`:
 │   │   ├── swaync/         # notification centre
 │   │   ├── swayosd/        # volume / brightness OSD
 │   │   ├── rofi/           # launcher + clipboard picker themes
+│   │   ├── kitty/  cava/   # desktop audio visualizer (hypr/scripts/visualizer.sh)
 │   │   ├── dunst/  flameshot/  satty/  gtk-3.0/
 │   │   ├── systemd/user/   # waybar, swaync, battery-watch units
 │   │   ├── brave-flags.conf
