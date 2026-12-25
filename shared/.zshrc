@@ -21,6 +21,8 @@ case "$OSTYPE" in
     [[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv zsh)"
     P10K_THEME="/opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme"
     export PNPM_HOME="$HOME/Library/pnpm"
+    # spicetify, LM Studio
+    export PATH="$PATH:$HOME/.spicetify:$HOME/.lmstudio/bin"
     ;;
   linux*)
     P10K_THEME="/usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme"
